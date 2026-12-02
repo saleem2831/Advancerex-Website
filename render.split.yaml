@@ -1,0 +1,47 @@
+# Alternative: Vite site on Render CDN + Node API on Render Web Service.
+# Set VITE_SITE_API_URL during the STATIC SITE build to the deployed API URL.
+services:
+  - type: web
+    name: advancerex-site-static
+    runtime: static
+    buildCommand: npm install --include=dev && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_SITE_API_URL
+        sync: false
+  - type: web
+    name: advancerex-site-api
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: SERVE_FRONTEND
+        value: 'false'
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: ADVANCEREX_WEBSITE
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: INQUIRY_TO
+        sync: false

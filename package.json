@@ -1,0 +1,40 @@
+{
+  "name": "advancerex-render-vite-node-cms",
+  "private": true,
+  "version": "4.1.0",
+  "type": "module",
+  "description": "Advancerex Vite website with Render Node API, MongoDB product CMS and SMTP contact form",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite --host 0.0.0.0",
+    "dev:api": "node server/index.js",
+    "build": "node scripts/write-build-info.mjs && vite build && node scripts/verify-dist.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "check": "node scripts/check-frontend.mjs && node --check scripts/dev.mjs && node --check server/index.js && node --test server/test.js && node scripts/check-vercel.mjs",
+    "build:react": "vite build",
+    "test:contact": "node worker/test-contact.mjs",
+    "start": "node server/index.js",
+    "hash:admin": "node server/make-password.js",
+    "test:server": "node --test server/test.js",
+    "check:server": "node --check server/index.js && node --check server/product-config.js && node --check server/security.js && node --test server/test.js",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "check:vercel": "node scripts/check-vercel.mjs",
+    "vercel-build": "npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0",
+    "nodemailer": "^6.9.16",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "vite": "^6.0.5",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

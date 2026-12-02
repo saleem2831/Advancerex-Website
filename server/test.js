@@ -1,0 +1,17 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {DEFAULTS,normalizeUpdate,mergePublished,normalizeUrl}=require('./product-config');
+const {hashPassword,verifyPassword,createToken,verifyToken}=require('./security');
+test('product defaults contain 4 products',()=>{assert.equal(DEFAULTS.length,4);assert.equal(DEFAULTS.filter(p=>p.state==='live').length,1)});
+test('publishing requires HTTPS URL',()=>{assert.throws(()=>normalizeUpdate('grid-provider',{state:'live',url:''}));assert.throws(()=>normalizeUpdate('grid-provider',{state:'live',url:'javascript:alert(1)'}));assert.throws(()=>normalizeUpdate('grid-provider',{state:'live',url:'http://example.com'}));});
+test('valid HTTPS product can go live',()=>{assert.equal(normalizeUpdate('grid-provider',{state:'live',url:'https://example.com/grids'}).state,'live')});
+test('coming soon can keep draft URL',()=>{assert.equal(normalizeUpdate('calling-agent',{state:'soon',url:'https://example.com'}).state,'soon')});
+test('future product slug is accepted',()=>assert.equal(normalizeUpdate('future-product',{state:'soon',name:'Future'}).slug,'future-product'));
+test('invalid slugs rejected',()=>{for(const slug of ['../admin','Bad Name','',null])assert.throws(()=>normalizeUpdate(slug,{state:'soon'}))});
+test('new products survive public merge without private fields',()=>{const list=mergePublished([{slug:'future',name:'Future',state:'soon',updatedBy:'private@example.com',_id:'private'}]);assert.equal(list.length,5);assert.equal(list[4].name,'Future');assert.equal(list[4].updatedBy,undefined);assert.equal(list[4]._id,undefined)});
+test('details validated and unknown fields stripped',()=>{assert.throws(()=>normalizeUpdate('future',{state:'soon',name:''}));assert.throws(()=>normalizeUpdate('future',{state:'soon',highlights:['x'.repeat(161)]}));assert.throws(()=>normalizeUpdate('future',{state:'soon',theme:'invalid'}));assert.equal(normalizeUpdate('future',{state:'soon',admin:true}).admin,undefined)});
+test('URL must not contain credentials',()=>assert.throws(()=>normalizeUrl('https://user:pass@example.com')));
+test('merge keeps unchanged defaults',()=>{const items=mergePublished([{slug:'insurance-platform',state:'live',url:'https://ins.example.com'}]);assert.equal(items.length,4);assert.equal(items[1].state,'live');assert.equal(items[2].state,'soon')});
+test('admin password is hashed and checked',()=>{const hashed=hashPassword('Difficult_Admin_Password_12345');assert.ok(verifyPassword('Difficult_Admin_Password_12345',hashed));assert.ok(!verifyPassword('wrong-password',hashed))});
+test('admin token expires and blocks tampering',()=>{const secret='a'.repeat(40),now=Date.now();const t=createToken('admin@example.com',secret,now);assert.ok(verifyToken(t,'admin@example.com',secret,now));assert.equal(verifyToken(t,'admin@example.com',secret,now+3*3600*1000),false);assert.equal(verifyToken(t+'x','admin@example.com',secret,now),false)});
