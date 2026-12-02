@@ -9,7 +9,7 @@ const {MongoClient}=require('mongodb');
 const {verifyPassword,createToken,verifyToken}=require('./security');
 const {SLUGS,DEFAULTS,normalizeUpdate,mergePublished}=require('./product-config');
 
-const RELEASE='4.1.0';
+const RELEASE='4.1.1';
 const app=express();
 app.disable('x-powered-by');
 app.set('trust proxy',1);

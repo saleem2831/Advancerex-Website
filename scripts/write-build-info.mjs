@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const build = {
   app: 'advancerex-corporate-website',
-  version: '4.1.0',
+  version: '4.1.1',
   feature: 'product-manager-mongodb',
   builtAt: new Date().toISOString(),
 };

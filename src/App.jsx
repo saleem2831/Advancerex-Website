@@ -8,9 +8,14 @@ import {
   Clock, Download, Copy, Users, Fingerprint,
   ChevronUp, Gauge, BadgeCheck, Moon, Sun
 } from 'lucide-react';
+import { normalizeSiteApiBase } from './runtime-config.js';
 
 const RUNTIME = typeof window !== 'undefined' ? (window.ADVANCEREX_RUNTIME_CONFIG || {}) : {};
-const SITE_API_BASE = String(RUNTIME.siteApiUrl || import.meta.env.VITE_SITE_API_URL || '').trim().replace(/\/$/, '');
+// Production Vercel deployments use same-origin /api routes. VITE_SITE_API_URL
+// is intentionally development-only so a dashboard variable cannot bake a
+// localhost URL into a production bundle.
+const BUILD_SITE_API_URL = import.meta.env.DEV ? import.meta.env.VITE_SITE_API_URL : '';
+const SITE_API_BASE = normalizeSiteApiBase(RUNTIME.siteApiUrl || BUILD_SITE_API_URL, { production: import.meta.env.PROD });
 const siteEndpoint = (route) => `${SITE_API_BASE}${route}`;
 const EXTRACTOR_URL = (RUNTIME.pdfExtractorUrl || import.meta.env.VITE_PDF_EXTRACTOR_URL || '').trim();
 const API_URL = (import.meta.env.VITE_EXTRACTOR_API_URL || '').trim();
