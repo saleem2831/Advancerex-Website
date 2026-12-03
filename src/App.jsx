@@ -1479,6 +1479,17 @@ function Contact() {
                   </a>
                 </div>
               </div>
+
+               <div className="contact-method">
+                <span className="contact-method-icon"><Mail size={19} /></span>
+                <div>
+                  <span className="contact-method-label">Address</span>
+                  <a >
+                    {'TIME SQUARE BUILDING, UNIT 2 4TH FLOOR A WING, ANDHERI KURLA ROAD, MAROL BAZAR, MUMBAI, Maharashtra, India, 400059'}
+                  </a>
+                </div>
+              </div>
+              
             </div>
           </div>
           <form id="contact-form" className="contact-form" data-contact-form="true" onSubmit={submit}>
