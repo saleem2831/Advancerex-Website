@@ -6,7 +6,9 @@ import {
   MessageCircle, PhoneCall, ShieldCheck, Sparkles, Workflow, X, Zap,
   ScanSearch, ListChecks, TrendingUp, Play, Send, Info,
   Clock, Download, Copy, Users, Fingerprint,
-  ChevronUp, Gauge, BadgeCheck, Moon, Sun
+  ChevronUp, Gauge, BadgeCheck, Moon, Sun,
+  Currency,
+  MapPinIcon
 } from 'lucide-react';
 import { normalizeSiteApiBase } from './runtime-config.js';
 
@@ -1481,7 +1483,7 @@ function Contact() {
               </div>
 
                <div className="contact-method">
-                <span className="contact-method-icon"><Mail size={19} /></span>
+                <span className="contact-method-icon"><MapPinIcon size={19} /></span>
                 <div>
                   <span className="contact-method-label">Address</span>
                   <a >
